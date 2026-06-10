@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra historia de amor 🤍</title>
+
+  <style>
+    body {
+
+    
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #a7cee0);
+      color: #4a1c2a;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(rgba(255, 105, 135, 0.45), rgba(255, 255, 255, 0.35)),
+                  url("fotos/foto1.jpg");
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .portada {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 35px;
+      border-radius: 25px;
+      backdrop-filter: blur(6px);
+      max-width: 700px;
+    }
+
+    .portada h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .portada p {
+      font-size: 22px;
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 35px;
+      color: #8b1e3f;
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255,255,255,0.6);
+      padding: 30px;
+      border-radius: 25px;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .recuerdo {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      transition: 0.3s;
+    }
+
+    .recuerdo:hover {
+      transform: scale(1.03);
+    }
+
+    .recuerdo img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .texto {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .texto h3 {
+      color: #d6336c;
+      margin-bottom: 10px;
+    }
+
+    .texto p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .linea-tiempo {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .momento {
+      background: rgba(255,255,255,0.75);
+      padding: 25px;
+      border-left: 8px solid #ff5c8a;
+      border-radius: 18px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    }
+
+    .momento h3 {
+      margin: 0;
+      color: #b5174b;
+    }
+
+    .carta {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      font-size: 20px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .boton {
+      display: block;
+      margin: 35px auto 0;
+      padding: 15px 25px;
+      border: none;
+      background: #ff4f81;
+      color: white;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .boton:hover {
+      background: #c9184a;
+      transform: scale(1.07);
+    }
+
+    #sorpresa {
+      display: none;
+      margin-top: 25px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #d6336c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #8b1e3f;
+      color: white;
+      font-size: 18px;
+    }
+
+    .corazon {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 22px;
+      animation: caer 5s linear infinite;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portada h1 {
+        font-size: 34px;
+      }
+
+      .portada p {
+        font-size: 18px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+    }
+    .boton-musica {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4f81;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+.boton-musica:hover {
+  transform: scale(1.06);
+  background: #ffe4ec;
+}
+
+.final-recuerdos {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 25px;
+  margin-bottom: 40px;
+}
+
+.final-recuerdos p {
+  font-size: 20px;
+  color: #6d1838;
+}
+
+#lluviaFotos {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2000;
+}
+
+.foto-lluvia {
+  position: absolute;
+  top: -260px;
+  width: 200px;
+  height: 250px;
+  object-fit: cover;
+  border: 6px solid rgba(209, 86, 199, 0.623);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.40);
+  animation: caerFoto linear forwards;
+}
+
+@keyframes caerFoto {
+  0% {
+    transform: translateY(-260px) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(120vh) rotate(360deg) scale(1);
+    opacity: 0.95;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+    <audio id="musicaFondo" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<button class="boton-musica" onclick="controlarMusica()">
+  ▶ Música
+</button>
+
+  <header>
+    <div class="portada">
+      <h1>Nuestra historia de amor 🤍</h1>
+      <p>Tantos recuerdos que perdeduraran en mi alma y mi corazón para siempre</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="intro">
+      <p>
+        Esta es una pequeña muestra de todos los momentos que hemos compartido juntos.
+        Cada foto, cada sonrisa, cada instante, es mi mas grande tesoro.
+        Gracias por ser la parte de mi vida que tanto necesitaba a mi lado. Te amo con todo mi corazón, infinitamente.
+        사랑해요 🤍
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mis recuerdos más preciados son a tu lado 💙💜</h2>
+
+    <div class="galeria">
+
+      <div class="recuerdo">
+        <img src="fotos/foto 1.jpeg" alt="Recuerdo 1">
+        <div class="texto">
+          <h3>Nuestro primer recuerdo</h3>
+          <p>Como saber que aquí es donde empezaria todo...jamas imaginé que ahí es donde le tomaria la mano al amor de mi vida</p>
+        </div>
+      </div>
+
+      <div class="recuerdo">
+        <img src="fotos/foto 2.jpeg" alt="Recuerdo 2">
+        <div class="texto">
+          <h3>Días especiales</h3>
+          <p>Esos días normales que se volvieron especiales solo porque estabas tú ✨
+            quien diría que los dias mas comunes se convertirían en mis momento mas preciados.
+          </p>
+        </div>
+      </div>
+
+      <div class="recuerdo">
+        <img src="fotos/foto 3.jpeg" alt="Recuerdo 3">
+        <div class="texto">
+          <h3>8/12/2025</h3>
+          <p>Ese día lo recuerdo muy bien...yo estaba tan nervioso y tu tan hermosa como siempre, no sabia ni que decir...
+            pero lo que si sabia es que no queria pasar ni un segundo mas sin ti a mi lado 💗
+          </p>
+        </div>
+      </div>
+
+      <div class="recuerdo">
+        <img src="fotos/foto 4.jpeg" alt="Recuerdo 4">
+        <div class="texto">
+          <h3>Noche buena</h3>
+          <p>Ese día era el segundo en el que te veía despues de pedirte ser mi novia. Me dolio tanto no poder verte, estar a tu lado,
+            besarte, abrazarte...pero ese dia al volver a verte, senti que mi mundo se volvia a iluminar.💖
+          </p>
+        </div>
+      </div>
+
+      <div class="recuerdo">
+        <img src="fotos/foto 5.jpeg" alt="Recuerdo 5">
+        <div class="texto">
+          <h3>San Valentín</h3>
+          <p>Un día especial para celebrar nuestro amor y todos los momentos que hemos compartido. Mi objetivo era hacerte sentir
+            la niña más feliz, especial y amada del mundo, y al final fuiste tú quien me hizo sentir el hombre más feliz, especial y amado del mundo...
+            te amo tanto mi pichoncita. 🫰🏻♾️ 
+          </p>
+        </div>
+      </div>
+
+      <div class="recuerdo">
+        <img src="fotos/foto 6.jpeg" alt="Recuerdo 6">
+        <div class="texto">
+          <h3>Un futuro a tu lado 🤍</h3>
+          <p>Lo que dije ese día se que si hubiera sido de verdad de igual manera hubiera estado seguro de hacerlo porque
+            un futuro a tu lado es mi mayor sueño, mi mayor deseo y mi mayor anhelo. No puedo esperar a seguir creando mas recuerdos contigo 🤍
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Nuestra línea del tiempo 💞</h2>
+
+    <div class="linea-tiempo">
+
+      <div class="momento">
+        <h3>💌 Nuestro primer mensaje 22/09/25</h3>
+        <p>Tu y yo sabemos que nos conocemos desde hace mucho tiempo, pero lo lindo es que pensandolo bien tu siempre estuviste ahí,
+            aunque no hablaramos del todo siempre estuviste ahí y en mi Diecisieteavo cumpleaños no sabia que el mayor regalo que me 
+            podrian haber dado era ese mensaje de felicitaciones que dio comienzo a nuestra historia de amor.💞
+        </p>
+      </div>
+
+      <div class="momento">
+        <h3>💬 Enamorado perdidamente</h3>
+        <p>La melodia de tu voz hace palpitar mi corazón, tu sonrisa iluminaba mi mundo. Esas coversaciones casuales hicieron que poco a poco
+            me enamorara locamente de ti y el momento exacto donde supe que queria estar a tu lado fue cuando sin importar los problemas 
+            en lo que te podia meter, me defendiste de tu familia y por algo que me afectaba mucho. Desde ese día supe que te habia encontrado 
+            a mi ikigai 🤍
+        </p>
+      </div>
+
+      <div class="momento">
+        <h3>🤍 El primer beso</h3>
+        <p>Yo considero que el primer beso que te di fue el de la mejilla, no sabes lo nervioso que estaba pero sabia que queria hacerlo,
+            sentia escalofrios por todo mi cuerpo, no sabia ni en que momento hacerlo pero cuando lo hice y vi tu sonrisa nerviosa
+            me senti tan feliz, tan completo, tan enamorado...y cuando tu me diste otro de vuelta no podia parar de pensar en ese tan hermoso beso.
+        </p>
+      </div>
+
+      <div class="momento">
+        <h3>08/09/25 El primer capitulo de nuestro amor</h3>
+        <p>Ese dia tenia que bailar frente a toda la escuela y aun asi estaba mas nervioso por saber tu respuesta a esa propuesta. No pude dormir
+            y no podia evitar sentirme tan asustado, era algo que nunca antes habia hecho, pero queria que vivieras ese momento tan especial,
+            queria hacerte sentir amada y creo que si lo logre, y ese sigue siendo mi mayor objetivo, hacerte sentir amada, especial, feliz 
+            por el resto de lo que me quede de vida 🤍
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Una carta para ti 💌</h2>
+
+    <div class="carta">
+      <p>
+        Mi amorcito bello, te hice este pequeño detalle para recordarte lo mucho que te amo y lo agradecido que estoy con la vida por
+        haberte puesto en mi camino. Cada momento a tu lado es un regalo que atesoro profundamente, este solo es el comienzo
+        todavia nos quedan muchas aventuras por vivir, muchos recuerdos por crear y muchos momentos por compartir.
+        Eres mi compañera, mi confidente y mi amor eterno, y no puedo esperar a seguir construyendo esta hermosa historia de amor contigo 🫶🏻
+      </p>
+
+      <p>
+        Gracias por estar en mi vida, por hacerme sonreír y por convertir días
+        comunes en recuerdos que no quiero olvidar.
+      </p>
+      
+      <button class="boton" onclick="mostrarSorpresa()">Presiona aquí ❤️</button>
+
+      <div id="sorpresa">
+        Te amo
+        사랑해요
+        σε αγαπώ
+        Ich liebe dich
+        T'estimo
+        我愛你
+        Je t'aime
+        Tha gaol agam ort
+        In yaakumech
+        ساي چينتاكن اوق
+        Ich houd van dich
+        Mono ke zolaka nge
+        Ti amo
+        Ég elska þig
+        I love you
+        Aku mencintaimu
+        Kocham cię
+        Eu te amo
+        Dukhav tuqe
+        Iń amiń dulạṛ mea
+        ngiyakutsandza
+        Jag älskar dig
+        Мин сине яратам
+        Ha'u hadomi o
+      </div>
+    </div>
+  </section>
+
+  <section class="final-recuerdos">
+  <h2>Nuestra Historia aun no termina...</h2>
+
+  <p>
+    Cada foto es una pequeña parte de nuestra historia.
+  </p>
+
+  <button class="boton" onclick="iniciarLluviaFotos()">
+    Este es solo el comienzo
+  </button>
+</section>
+
+<div id="lluviaFotos"></div>
+  
+  <script>
+    function mostrarSorpresa() {
+      document.getElementById("sorpresa").style.display = "block";
+    }
+
+    let reproduciendo = false;
+
+function controlarMusica() {
+  const musica = document.getElementById("musicaFondo");
+  const boton = document.querySelector(".boton-musica");
+
+  if (reproduciendo) {
+    musica.pause();
+    boton.innerHTML = "▶ Música";
+    reproduciendo = false;
+  } else {
+    musica.play();
+    boton.innerHTML = "⏸ Música";
+    reproduciendo = true;
+  }
+}
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerHTML = "🤍";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+      corazon.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 6000);
+    }
+
+    setInterval(crearCorazon, 700);
+  
+    const fotosLluvia = [
+  "fotos/foto 1.jpeg",
+  "fotos/foto 2.jpeg",
+  "fotos/foto 3.jpeg",
+  "fotos/foto 4.jpeg",
+  "fotos/foto 5.jpeg",
+  "fotos/foto 6.jpeg",
+  "fotos/foto 7.jpeg",
+  "fotos/foto 8.jpeg",
+  "fotos/foto 9.jpeg",
+  "fotos/foto 10.jpeg",
+  "fotos/foto 11.jpeg",
+  "fotos/foto 12.jpeg",
+  "fotos/foto 13.jpeg",
+  "fotos/foto 14.jpeg",
+  "fotos/foto 15.jpeg",
+  "fotos/foto 16.jpeg",
+  "fotos/foto 17.jpeg",
+  "fotos/foto 18.jpeg",
+  "fotos/foto 19.jpeg",
+  "fotos/foto 20.jpeg",
+  "fotos/foto 21.jpeg",
+  "fotos/foto 22.jpeg",
+  "fotos/foto 23.jpeg",
+  "fotos/foto 24.jpeg",
+  "fotos/foto 25.jpeg",
+  "fotos/foto 26.jpeg",
+  "fotos/foto 27.jpeg",
+  "fotos/foto 28.jpeg",
+  "fotos/foto 29.jpeg",
+  "fotos/foto 30.jpeg",
+  "fotos/foto 31.jpeg",
+  "fotos/foto 32.jpeg",
+  "fotos/foto 33.jpeg",
+  "fotos/foto 34.jpeg",
+  "fotos/foto 35.jpeg",
+  "fotos/foto 36.jpeg",
+  "fotos/foto 37.jpeg",
+  "fotos/foto 39.jpeg",
+  "fotos/foto 40.jpeg",
+  "fotos/foto 41.jpeg",
+  "fotos/foto 42.jpeg",
+  "fotos/foto 43.jpeg",
+  "fotos/foto 44.jpeg",
+  "fotos/foto 45.jpeg",
+  "fotos/foto 46.jpeg",
+  "fotos/foto 47.jpeg",
+  "fotos/foto 48.jpeg",
+  "fotos/foto 49.jpeg",
+  "fotos/foto 50.jpeg",
+  "fotos/foto 51.jpeg",
+  "fotos/foto 52.jpeg",
+  "fotos/foto 53.jpeg",
+  "fotos/foto 54.jpeg",
+  "fotos/foto 55.jpeg",
+  "fotos/foto 56.jpeg",
+  "fotos/foto 57.jpeg",
+  "fotos/foto 58.jpeg",
+  "fotos/foto 59.jpeg",
+  "fotos/foto 60.jpeg",
+  "fotos/foto 61.jpeg",
+  "fotos/foto 62.jpeg",
+  "fotos/foto 63.jpeg",
+  "fotos/foto 64.jpeg",
+  "fotos/foto 65.jpeg",
+  "fotos/foto 66.jpeg",
+  "fotos/foto 67.jpeg",
+  "fotos/foto 68.jpeg",
+  "fotos/foto 69.jpeg",
+  "fotos/foto 70.jpeg",
+  "fotos/foto 71.jpeg",
+  "fotos/foto 72.jpeg",
+  "fotos/foto 73.jpeg",
+  "fotos/foto 74.jpeg",
+  "fotos/foto 75.jpeg",
+  "fotos/foto 76.jpeg",
+  "fotos/foto 77.jpeg",
+  "fotos/foto 78.jpeg",
+  "fotos/foto 79.jpeg",
+  "fotos/foto 80.jpeg",
+  "fotos/foto 81.jpeg",
+  "fotos/foto 82.jpeg",
+  "fotos/foto 83.jpeg",
+  "fotos/foto 84.jpeg",
+  "fotos/foto 85.jpeg",
+  "fotos/foto 86.jpeg",
+  "fotos/foto 87.jpeg",
+  "fotos/foto 88.jpeg",
+  "fotos/foto 89.jpeg",
+  "fotos/foto 90.jpeg",
+  "fotos/foto 91.jpeg",
+  "fotos/foto 92.jpeg",
+  "fotos/foto 93.jpeg",
+  "fotos/foto 94.jpeg",
+  "fotos/foto 95.jpeg",
+  "fotos/foto 96.jpeg",
+  "fotos/foto 97.jpeg",
+  "fotos/foto 98.jpeg",
+  "fotos/foto 99.jpeg",
+  "fotos/foto 100.jpeg",
+  "fotos/foto 101.jpeg",
+  "fotos/foto 102.jpeg",
+  "fotos/foto 103.jpeg",
+  "fotos/foto 104.jpeg"
+
+];
+
+let lluviaActiva = false;
+
+function iniciarLluviaFotos() {
+  if (lluviaActiva) return;
+
+  lluviaActiva = true;
+
+  let cantidadFotos = 0;
+
+  const lluvia = setInterval(() => {
+    crearFotoLluvia();
+    cantidadFotos++;
+
+    if (cantidadFotos >= 10000000000000000000000000000000000000000000000000000) {
+      clearInterval(lluvia);
+      lluviaActiva = false;
+    }
+  }, 600);
+}
+
+function crearFotoLluvia() {
+  const contenedor = document.getElementById("lluviaFotos");
+  const foto = document.createElement("img");
+
+  const imagenAleatoria = fotosLluvia[Math.floor(Math.random() * fotosLluvia.length)];
+
+  foto.src = imagenAleatoria;
+  foto.classList.add("foto-lluvia");
+
+  foto.style.left = Math.random() * 100 + "vw";
+  foto.style.animationDuration = Math.random() * 4 + 4 + "s";
+foto.style.width = Math.random() * 100 + 240 + "px";
+foto.style.height = Math.random() * 120 + 300 + "px";
+
+  contenedor.appendChild(foto);
+
+  setTimeout(() => {
+    foto.remove();
+  }, 9000);
+}
+
+  </script>
+
+</body>
+</html>
